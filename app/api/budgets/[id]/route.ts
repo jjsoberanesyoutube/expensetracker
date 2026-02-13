@@ -30,10 +30,11 @@ async function createBudgetLog(
 
 export async function PUT(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    console.log('[API Budget] Actualizando presupuesto:', params.id);
+    const { id } = await params;
+    console.log('[API Budget] Actualizando presupuesto:', id);
 
     const supabase = await createClient();
     const {
@@ -48,7 +49,7 @@ export async function PUT(
     const { data: current } = await supabase
       .from('budgets')
       .select('*')
-      .eq('id', params.id)
+      .eq('id', id)
       .eq('user_id', user.id)
       .single();
 
@@ -65,7 +66,7 @@ export async function PUT(
     const { data, error } = await supabase
       .from('budgets')
       .update({ amount })
-      .eq('id', params.id)
+      .eq('id', id)
       .eq('user_id', user.id)
       .select()
       .single();
@@ -77,7 +78,7 @@ export async function PUT(
     await createBudgetLog(
       supabase,
       user.id,
-      params.id,
+      id,
       'updated',
       month,
       Number(current.amount),
@@ -110,10 +111,11 @@ export async function PUT(
 
 export async function DELETE(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    console.log('[API Budget] Eliminando presupuesto:', params.id);
+    const { id } = await params;
+    console.log('[API Budget] Eliminando presupuesto:', id);
 
     const supabase = await createClient();
     const {
@@ -128,7 +130,7 @@ export async function DELETE(
     const { data: current } = await supabase
       .from('budgets')
       .select('*')
-      .eq('id', params.id)
+      .eq('id', id)
       .eq('user_id', user.id)
       .single();
 
@@ -144,7 +146,7 @@ export async function DELETE(
     await createBudgetLog(
       supabase,
       user.id,
-      params.id,
+      id,
       'deleted',
       month,
       Number(current.amount),
@@ -154,7 +156,7 @@ export async function DELETE(
     const { error } = await supabase
       .from('budgets')
       .delete()
-      .eq('id', params.id)
+      .eq('id', id)
       .eq('user_id', user.id);
 
     if (error) throw error;

@@ -433,7 +433,7 @@ export default function AnalyticsPage() {
                     <span className="font-semibold text-indigo-600">
                       Presupuesto - Gastos
                     </span>
-                    . Si ya tienes dinero ahorrado, agrégalo en "Ahorro inicial".
+                    . Si ya tienes dinero ahorrado, agrégalo en &quot;Ahorro inicial&quot;.
                   </p>
                   <div className="flex gap-2">
                     <Button onClick={handleSaveGoal}>Guardar Meta</Button>

@@ -396,7 +396,7 @@ export default function ReportsPage() {
         <Card>
           <CardContent className="py-12">
             <div className="text-center text-gray-500">
-              <p className="text-lg">Selecciona un mes y haz clic en "Cargar Reporte"</p>
+              <p className="text-lg">Selecciona un mes y haz clic en &quot;Cargar Reporte&quot;</p>
               <p className="text-sm mt-2">para visualizar los datos</p>
             </div>
           </CardContent>

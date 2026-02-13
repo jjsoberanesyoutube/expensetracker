@@ -38,6 +38,9 @@ export function ConfirmDialog({
     info: 'text-blue-600',
   };
 
+  // Map dialog variants to button variants
+  const buttonVariant = variant === 'danger' ? 'danger' : 'primary';
+
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="sm">
       <ModalHeader onClose={onClose}>{title}</ModalHeader>
@@ -53,7 +56,7 @@ export function ConfirmDialog({
         <Button variant="secondary" onClick={onClose} disabled={loading}>
           {cancelText}
         </Button>
-        <Button variant={variant} onClick={onConfirm} loading={loading}>
+        <Button variant={buttonVariant} onClick={onConfirm} loading={loading}>
           {confirmText}
         </Button>
       </ModalFooter>
