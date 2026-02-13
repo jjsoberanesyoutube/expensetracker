@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Mobile Header -->
+    <header class="lg:hidden bg-white shadow-sm fixed top-0 left-0 right-0 z-50">
+        <div class="flex items-center justify-between px-4 py-3">
+            <button id="menuBtn" class="text-gray-600">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            <h1 class="text-lg font-bold text-gray-800">Expense Tracker</h1>
+            <button class="text-gray-600">
+                <i class="fas fa-user-circle text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen pt-14 lg:pt-0">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white shadow-lg transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+            <div class="p-6 border-b">
+                <h2 class="text-2xl font-bold text-indigo-600">💰 Expense Tracker</h2>
+            </div>
+            <nav class="p-4 space-y-2">
+                <a href="#dashboard" class="flex items-center px-4 py-3 bg-indigo-50 text-indigo-600 rounded-lg font-medium">
+                    <i class="fas fa-home mr-3"></i>
+                    Dashboard
+                </a>
+                <a href="#expenses" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg">
+                    <i class="fas fa-receipt mr-3"></i>
+                    Gastos
+                </a>
+                <a href="#analytics" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg">
+                    <i class="fas fa-chart-line mr-3"></i>
+                    Análisis
+                </a>
+                <a href="#budgets" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg">
+                    <i class="fas fa-wallet mr-3"></i>
+                    Presupuestos
+                </a>
+                <a href="#reports" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg">
+                    <i class="fas fa-file-export mr-3"></i>
+                    Reportes
+                </a>
+                <a href="#profile" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg">
+                    <i class="fas fa-user mr-3"></i>
+                    Perfil
+                </a>
+            </nav>
+            <div class="absolute bottom-0 left-0 right-0 p-4 border-t">
+                <button class="w-full flex items-center justify-center px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg">
+                    <i class="fas fa-sign-out-alt mr-3"></i>
+                    Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- Overlay for mobile -->
+        <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 lg:hidden hidden"></div>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 lg:p-8 max-w-7xl mx-auto w-full">
+            <!-- Welcome Section -->
+            <div class="mb-6">
+                <h1 class="text-2xl lg:text-3xl font-bold text-gray-800 mb-2">¡Bienvenido, John! 👋</h1>
+                <p class="text-gray-600">Aquí está el resumen de tus finanzas</p>
+            </div>
+
+            <!-- Alerts Section -->
+            <div class="mb-6 space-y-3">
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 flex items-start">
+                    <i class="fas fa-exclamation-triangle text-yellow-600 mt-1 mr-3"></i>
+                    <div>
+                        <p class="font-medium text-yellow-800">⚠️ Alerta de Presupuesto</p>
+                        <p class="text-sm text-yellow-700">Has alcanzado el 85% de tu presupuesto semanal ($850 de $1,000)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-gray-600 text-sm font-medium">Gasto Hoy</p>
+                        <i class="fas fa-calendar-day text-blue-500"></i>
+                    </div>
+                    <p class="text-2xl font-bold text-gray-800">$127.50</p>
+                    <p class="text-xs text-green-600 mt-1">↓ 15% vs. ayer</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-gray-600 text-sm font-medium">Gasto Semanal</p>
+                        <i class="fas fa-calendar-week text-purple-500"></i>
+                    </div>
+                    <p class="text-2xl font-bold text-gray-800">$850.00</p>
+                    <p class="text-xs text-red-600 mt-1">↑ 12% vs. sem. pasada</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-gray-600 text-sm font-medium">Gasto Mensual</p>
+                        <i class="fas fa-calendar-alt text-green-500"></i>
+                    </div>
+                    <p class="text-2xl font-bold text-gray-800">$3,245.80</p>
+                    <p class="text-xs text-green-600 mt-1">↓ 5% vs. mes pasado</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-gray-600 text-sm font-medium">Presup. Restante</p>
+                        <i class="fas fa-piggy-bank text-pink-500"></i>
+                    </div>
+                    <p class="text-2xl font-bold text-gray-800">$1,754.20</p>
+                    <p class="text-xs text-gray-500 mt-1">De $5,000 mensuales</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg shadow-lg p-6 mb-6">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between">
+                    <div class="text-white mb-4 md:mb-0">
+                        <h3 class="text-xl font-bold mb-2">🚀 Registra un nuevo gasto</h3>
+                        <p class="text-indigo-100 text-sm">Usa lenguaje natural: "Compré 2 cafés por $45 y tacos por $80"</p>
+                    </div>
+                    <button class="bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all">
+                        <i class="fas fa-plus mr-2"></i>
+                        Nuevo Gasto
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Weekly Chart -->
+                <div class="lg:col-span-2 bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold text-gray-800">📊 Gastos Esta Semana</h2>
+                        <select class="text-sm border border-gray-300 rounded-lg px-3 py-2">
+                            <option>Esta semana</option>
+                            <option>Semana pasada</option>
+                            <option>Hace 2 semanas</option>
+                        </select>
+                    </div>
+                    <canvas id="weeklyChart" class="w-full" height="250"></canvas>
+                </div>
+
+                <!-- Budget Progress -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h2 class="text-lg font-bold text-gray-800 mb-4">💰 Presupuestos</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium text-gray-700">Semanal</span>
+                                <span class="text-sm font-bold text-gray-800">$850 / $1,000</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-yellow-500 h-3 rounded-full" style="width: 85%"></div>
+                            </div>
+                            <p class="text-xs text-yellow-600 mt-1">⚠️ 85% usado</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium text-gray-700">Mensual</span>
+                                <span class="text-sm font-bold text-gray-800">$3,246 / $5,000</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-green-500 h-3 rounded-full" style="width: 65%"></div>
+                            </div>
+                            <p class="text-xs text-green-600 mt-1">✓ 65% usado</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium text-gray-700">Anual</span>
+                                <span class="text-sm font-bold text-gray-800">$18,500 / $60,000</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-blue-500 h-3 rounded-full" style="width: 31%"></div>
+                            </div>
+                            <p class="text-xs text-blue-600 mt-1">✓ 31% usado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Expenses & Category Breakdown -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                <!-- Recent Expenses -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold text-gray-800">🧾 Gastos Recientes</h2>
+                        <a href="#expenses" class="text-sm text-indigo-600 hover:text-indigo-700 font-medium">Ver todos →</a>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-utensils text-orange-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">Comida Restaurante</p>
+                                    <p class="text-xs text-gray-500">Hoy, 14:30</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-gray-800">$127.50</p>
+                                <span class="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">Alimentos</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-bus text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">Uber a oficina</p>
+                                    <p class="text-xs text-gray-500">Hoy, 08:15</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-gray-800">$45.00</p>
+                                <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">Transporte</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-shopping-cart text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">Supermercado</p>
+                                    <p class="text-xs text-gray-500">Ayer, 19:45</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-gray-800">$348.60</p>
+                                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">Compras</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-film text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">Netflix</p>
+                                    <p class="text-xs text-gray-500">Ayer, 10:00</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-gray-800">$199.00</p>
+                                <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">Entretenimiento</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Breakdown -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h2 class="text-lg font-bold text-gray-800 mb-4">📈 Por Categoría (Este Mes)</h2>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-orange-500 rounded-full mr-2"></div>
+                                    <span class="text-sm font-medium text-gray-700">Alimentos</span>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">$1,245.30 (38%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-orange-500 h-2 rounded-full" style="width: 38%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-blue-500 rounded-full mr-2"></div>
+                                    <span class="text-sm font-medium text-gray-700">Transporte</span>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">$680.50 (21%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-500 h-2 rounded-full" style="width: 21%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
+                                    <span class="text-sm font-medium text-gray-700">Compras</span>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">$580.00 (18%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 18%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-purple-500 rounded-full mr-2"></div>
+                                    <span class="text-sm font-medium text-gray-700">Entretenimiento</span>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">$420.00 (13%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-purple-500 h-2 rounded-full" style="width: 13%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <span class="text-sm font-medium text-gray-700">Salud</span>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">$320.00 (10%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-red-500 h-2 rounded-full" style="width: 10%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-gray-800">Total Mensual:</span>
+                            <span class="text-xl font-bold text-gray-900">$3,245.80</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+
+        // Weekly Chart
+        const ctx = document.getElementById('weeklyChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+                datasets: [{
+                    label: 'Gastos Diarios',
+                    data: [120, 95, 150, 180, 127, 200, 78],
+                    backgroundColor: [
+                        'rgba(99, 102, 241, 0.8)',
+                        'rgba(168, 85, 247, 0.8)',
+                        'rgba(236, 72, 153, 0.8)',
+                        'rgba(251, 146, 60, 0.8)',
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(139, 92, 246, 0.8)'
+                    ],
+                    borderRadius: 8,
+                    borderSkipped: false,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return '$' + context.parsed.y.toFixed(2);
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value;
+                            }
+                        },
+                        grid: {
+                            display: true,
+                            drawBorder: false
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
